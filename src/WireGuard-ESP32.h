@@ -62,7 +62,8 @@ public:
 
 	// Call after begin(). Arguments are parsed and copied before returning; no
 	// caller-owned address or prefix storage is retained. end() clears settings.
-	// Set the static IPv6 link-local address. Requires lwIP IPv6 and MTU >= 1280.
+	// Set the static IPv6 link-local address. Requires lwIP IPv6 and MTU > 60.
+	// An MTU below 1280 is below the IPv6 minimum link MTU.
 	bool setIPv6Address(const char* address);
 	bool addAllowedIP(const char* network, uint8_t prefixLength);
 

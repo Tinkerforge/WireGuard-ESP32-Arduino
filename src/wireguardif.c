@@ -49,6 +49,7 @@
 #endif
 #if LWIP_IPV6
 #include "lwip/prot/ip6.h"
+#include "lwip/prot/tcp.h"
 #include "lwip/priv/nd6_priv.h"
 #endif
 
@@ -835,7 +836,8 @@ err_t wireguardif_add_allowed_ip(struct netif *netif, u8_t peer_index, const ip_
 
 #if LWIP_IPV6
 err_t wireguardif_set_ip6_address(struct netif *netif, const ip6_addr_t *address) {
-	if (!netif || !address || netif->mtu < 1280 || !ip6_addr_islinklocal(address)) {
+	// Leave room for at least one byte of IPv6 TCP payload.
+	if (!netif || !address || netif->mtu <= IP6_HLEN + TCP_HLEN || !ip6_addr_islinklocal(address)) {
 		return ERR_ARG;
 	}
 #if !CHECKSUM_GEN_UDP || !CHECKSUM_GEN_ICMP6 || !LWIP_ICMP6

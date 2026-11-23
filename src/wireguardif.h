@@ -133,7 +133,7 @@ err_t wireguardif_add_peer(struct netif *netif, struct wireguardif_peer *peer, u
 err_t wireguardif_add_allowed_ip(struct netif *netif, u8_t peer_index, const ip_addr_t *ip, u8_t prefix_length);
 
 #if LWIP_IPV6
-// Configure a static IPv6 link-local address (no SLAAC or DAD). MTU must be >= 1280.
+// Configure a static IPv6 link-local address (no SLAAC or DAD). MTU must be > 60.
 err_t wireguardif_set_ip6_address(struct netif *netif, const ip6_addr_t *address);
 
 // Return netif if up, configured for IPv6, and a peer allows destination.
